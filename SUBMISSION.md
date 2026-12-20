@@ -14,26 +14,15 @@
   2. 若教务要求匿名评审，则保持现状不动。
 - 重新编译：`cd paper && pdflatex main && bibtex main && pdflatex main && pdflatex main`
 
-## 2. 推到 GitHub（拿到可访问链接）
+## 2. GitHub 仓库（已上线）
 
-仓库已经 `git init` 并完成首个 commit。只需三步：
-
-```bash
-cd adaptive-evidence-retrieval
-
-# 1) 在 GitHub 网页端新建一个空仓库（不要勾选 README / .gitignore），记下地址，例如
-#    https://github.com/<你的用户名>/breadth-beats-depth.git
-
-# 2) 关联并推送
-git remote add origin https://github.com/<你的用户名>/breadth-beats-depth.git
-git branch -M main
-git push -u origin main
-```
-
-若开了两步验证，用 Personal Access Token 代替密码：
-`https://<token>@github.com/<你的用户名>/breadth-beats-depth.git`
-
-推送完成后把仓库地址填进作业提交框，并确认仓库是 public（助教要能访问）。
+- 公开地址：**https://github.com/danxiwang9-cmd/breadth-beats-depth**
+- 仓库已包含：`src/` 全部源码、`scripts/`、`results/` 全部逐请求结果 JSON、`paper/` 论文 LaTeX 源码与编译好的 `paper/main.pdf`、`docs/`、`reviews/`。
+- 本地仓库已关联 `origin`；如需从云主机更新：
+  ```bash
+  cd adaptive-evidence-retrieval && git push origin main   # 需要 GitHub 登录凭证
+  ```
+- 交作业时把上面的公开地址填进提交框即可（无需登录、公开可访问）。
 
 ## 3. 作业要求对照
 
@@ -42,7 +31,7 @@ git push -u origin main
 | 由 ARIS 构建的论文 | `docs/aris_pipeline.md` 记录七个阶段（idea → novelty check → pilot → 全量实验 → 写作 → 对抗评审 → 引用审计）；`reviews/round1_review.md` 是自我审稿 memo 与逐条处置 |
 | 论文使用英文 | `paper/main.pdf` 全英文 |
 | 论文 PDF 含完整实验结果 | 5 个 BEIR 集合 × 2 种 aspect 数 × 2 种冗余度 × 5 个预算 × 6 种方法 × 2 个检索器，全部数字由 `src/aer/make_tables.py` 从 `results/*.json` 生成，无手写数字 |
-| 可访问的 GitHub 代码链接 | 见上面的推送步骤 |
+| 可访问的 GitHub 代码链接 | 见上面的公开地址 |
 | 参考 CVPR 2026 模板 | `paper/cvpr.sty`、`paper/main.tex`（`\def\confYear{2026}`）来自官方 tag |
 
 ## 4. 复现
@@ -66,4 +55,4 @@ python -m aer.make_tables --results ../results --data ../data --tables ../paper/
 1. **深度没有余量**：单条查询的 5 槽证据包在 k=5→100 上召回几乎不变（ArguAna 反而从 0.432 掉到 0.336），逐查询难度预测 R² ≤ −0.01。
 2. **广度有效但有条件**：两 aspect、m=3 时归一化召回 0.223→0.250（+12%）；SciFact +15%、FiQA +52%，在首阶段可达率只有 0.24/0.38 的集合上没有可测增益——论文把这个条件写成了可达上限分析。
 3. **去重是一阶效应**：每个条目 3 份近重复副本时，拼接掉到 0.144，朴素广度 0.231，去重感知的 DAP 0.287（对拼接 +99%），并在全部五个集合上把冗余库恢复到干净库水平（误差 ≤0.002）。
-4. **分配策略是二阶**：均匀分配与"知道真实相关篇数的 oracle"差距 ≤0.002。
+4. **分配策略是二阶**：均匀分配与“知道真实相关篇数的 oracle”差距 ≤0.002。
