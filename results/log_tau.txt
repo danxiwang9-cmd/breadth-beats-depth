@@ -1,0 +1,26 @@
+[run ] arguana
+  arguana m=3 tau=0.70 ER=0.083 red=0.141
+  arguana m=3 tau=0.80 ER=0.083 red=0.141
+  arguana m=3 tau=0.85 ER=0.083 red=0.141
+  arguana m=3 tau=0.90 ER=0.083 red=0.144
+  arguana m=3 tau=0.95 ER=0.027 red=0.287
+  arguana m=3 tau=no-dedup ER=0.005 red=0.360
+  arguana m=5 tau=0.70 ER=0.202 red=0.146
+  arguana m=5 tau=0.80 ER=0.202 red=0.146
+  arguana m=5 tau=0.85 ER=0.202 red=0.146
+  arguana m=5 tau=0.90 ER=0.202 red=0.153
+  arguana m=5 tau=0.95 ER=0.093 red=0.288
+  arguana m=5 tau=no-dedup ER=0.007 red=0.414
+[run ] scidocs
+  scidocs m=3 tau=0.70 ER=0.045 red=0.090
+  scidocs m=3 tau=0.80 ER=0.045 red=0.090
+  scidocs m=3 tau=0.85 ER=0.045 red=0.091
+  scidocs m=3 tau=0.90 ER=0.045 red=0.103
+  scidocs m=3 tau=0.95 ER=0.038 red=0.238
+  scidocs m=3 tau=no-dedup ER=0.034 red=0.323
+  scidocs m=5 tau=0.70 ER=0.068 red=0.095
+  scidocs m=5 tau=0.80 ER=0.068 red=0.095
+  scidocs m=5 tau=0.85 ER=0.068 red=0.095
+  scidocs m=5 tau=0.90 ER=0.067 red=0.109
+  scidocs m=5 tau=0.95 ER=0.052 red=0.231
+  scidocs m=5 tau=no-dedup ER=0.036 red=0.365

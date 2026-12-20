@@ -1,0 +1,160 @@
+\section{Results}\label{sec:results}
+
+\input{tables/tab_main}
+\input{tables/tab_acov}
+
+\subsection{Breadth beats depth under a fixed budget}
+
+Table~\ref{tab:main} and Figure~\ref{fig:budget} contain the main result. On a curated memory
+bank ($c=0$), two-aspect requests and $m=3$ slots, concatenated top-$m$ reaches a normalised
+evidence recall of $0.223$ while DAP reaches $0.250$ ($+12\%$ relative); at $m=5$ the numbers
+are $0.290$ and $0.336$. Aspect coverage moves with it (Table~\ref{tab:acov}): the fraction of
+aspects that receive at least one relevant passage rises from $0.272$ to $0.323$ at $m=3$, i.e.\
+a quarter of the requests gain an aspect that concatenation had dropped. Because the two
+methods read exactly the same per-aspect rankings and differ only in how the budget is spread,
+the gap is attributable to the interface, not to the retriever.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.92\linewidth]{fig/budget_curve.pdf}
+\caption{Evidence recall as a function of the passage budget, macro-averaged over the five
+collections. Left: curated memory. Right: three near-duplicate copies per entry. The
+concatenation baseline saturates quickly and collapses under redundancy; dedup-aware filling
+recovers the curated-memory curve almost exactly.}
+\label{fig:budget}
+\end{figure*}
+
+\paragraph{Where breadth pays.} The macro average hides a bimodal picture, and the split is
+informative (Table~\ref{tab:perds}). On SciFact the gain is $+15\%$ relative in raw terms
+($0.477\to0.551$ at $m=3$) and highly significant per request (Wilcoxon signed-rank,
+$p=10^{-3}$); on FiQA it is $+46\%$ ($0.080\to0.117$, $p<10^{-5}$). On NFCorpus, ArguAna and
+SCIDOCS the two methods are within noise ($p>0.1$). The reachability ceiling explains why: the
+share of a request's evidence that is present \emph{anywhere} in the union of the aspect top-100
+lists is $0.24$ on NFCorpus and $0.38$ on SCIDOCS, so four fifths of the target is not in the
+pool for any selector to pick, and the assembly policy has nothing to re-arrange. An additional
+constraint applies to ArguAna, whose per-aspect gold set is larger than the budget itself: a
+pack of $m$ passages cannot exceed $m/|G|$, so absolute recall is capped near $0.5$ regardless
+of the method. Breadth is not a universal win; it is the binding constraint exactly when the
+first stage has already retrieved the evidence and the interface is what loses it.
+
+\paragraph{Single-list packing does not substitute for breadth.} The `concat + pack' row
+replaces top-$m$ by an aspect-coverage submodular selector over the \emph{same} concatenated
+ranking, i.e.\ the strongest single-list diversifier we implemented. It is at or below
+concatenation on curated memory ($0.213$ vs $0.223$ at $m=3$, $-4\%$) and only recovers part of
+the loss under duplication ($+34\%$ instead of $+60\%$). No amount of re-selection inside one
+list recovers evidence that the list never ranked highly: this is the mechanistic reason the
+gain belongs to decomposition rather than to packing.
+
+\subsection{Redundancy handling is where the budget leaks}\label{sec:res-red}
+
+The reliable effect in our study is the interaction between breadth and duplication. With three
+near-duplicate copies per memory entry the ordering changes qualitatively: concatenation drops to
+$0.144$ ($-35\%$ from $0.223$) and naive DAP to $0.231$, while dedup-aware DAP reaches $0.287$,
+i.e.\ $+99\%$ over concatenation and $+24\%$ over naive filling. At $m=5$ the same three numbers
+are $0.204$, $0.241$ and $0.382$.
+
+\input{tables/tab_red}
+
+Table~\ref{tab:red} shows the mechanism rather than the symptom. Concatenation spends more than
+half of its slots on repeated content (within-pack redundancy $0.56$), and even naive breadth
+keeps $0.38$; dedup-aware filling brings it to $0.11$, the curated-memory level, while
+\emph{shortening} the pack ($1161$ vs $1310$ tokens at $m=5$). Slots are therefore bought with
+nothing: the pack is smaller and covers more.
+
+\input{tables/tab_perds}
+
+The per-collection view (Table~\ref{tab:perds}) makes the recovery exact rather than anecdotal:
+under $c=3$, dedup-aware DAP reproduces the curated-memory recall to within $0.002$ on
+\emph{every} collection---SciFact $0.551$ vs $0.551$, NFCorpus $0.048$ vs $0.048$, ArguAna
+$0.083$ vs $0.083$, SCIDOCS $0.045$ vs $0.046$, FiQA $0.119$ vs $0.117$---whereas concatenation
+loses $33$--$96\%$ of its recall on the same banks. A bank that stores the same fact four times
+behaves worse than a curated one only if the packer agrees to pay twice for the same
+information. Slack reclamation matters here too: without it, packs lose slots whenever an
+aspect list is saturated with copies.
+
+\subsection{Depth saturates; difficulty is not the bottleneck}\label{sec:res-depth}
+
+\input{tables/tab_depth}
+
+Table~\ref{tab:depth} truncates a single-aspect ranking at depth $k$ and packs five slots from
+it. Recall is flat from $k=5$ to $k=100$ on SciFact ($0.713\to0.709$), NFCorpus ($0.118$), SCIDOCS
+($0.110\to0.104$) and FiQA ($0.233\to0.224$), and \emph{decreases} on ArguAna
+($0.432\to0.336$), where deeper candidates are paraphrases of arguments already retrieved.
+Figure~\ref{fig:depth} shows the same curves normalised at $k=5$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{fig/depth_saturation.pdf}
+\caption{Retrieval depth has no headroom: a five-slot pack is as good at $k=5$ as at $k=100$,
+and worse on ArguAna. The budget is better spent on additional aspects.}
+\label{fig:depth}
+\end{figure}
+
+This is why we do not build the system around depth adaptation. A depth-matched control settles
+the question: gating depth on a per-query prediction, at the same average depth, is
+indistinguishable from a fixed depth (SCIDOCS $0.108$ vs $0.107$, FiQA $0.232$ vs $0.234$).
+Table~\ref{tab:knee} shows why. The nine label-free features predict the \emph{mean} knee
+roughly (predicted $28.5$ vs true $41.4$ on NFCorpus, $7.3$ vs $9.9$ on SciFact) but explain no
+per-query variance: $R^2\le-0.01$ and Spearman $\rho\in[0.07,0.42]$ on all five collections. An
+agent that gates retrieval depth on such a predictor is, at best, applying a collection-level
+prior.
+
+\subsection{Allocation policy is second order}\label{sec:res-alloc}
+
+Table~\ref{tab:alloc} compares uniform splitting, knee-proportional allocation and an oracle
+that splits the budget by the true number of relevant passages per aspect, at $m=3$. The three
+policies are within $0.002$ ER of each other and the oracle is not systematically better than
+uniform. The reason is arithmetic: with $m=3$ and $A=2$ the only allocations are $(2,1)$ and
+$(1,2)$, and both are one slot away from any informed choice. Consistent with this, at $A=3$ and
+$m=3$ every aspect receives exactly one slot and no policy can differ at all; allocation only
+becomes interesting when $m\gg A$ or aspect difficulty is extreme, and under duplication the
+slot count is better spent on avoiding repeats than on re-weighting aspects
+(Table~\ref{tab:main}, `dedup' vs `oracle').
+
+\input{tables/tab_alloc}
+\input{tables/tab_knee}
+
+\subsection{Aspect cardinality}
+
+Going from $A=2$ to $A=3$ requests leaves the picture intact and slightly amplifies it:
+normalised ER at $m=5$ goes from $0.199$ to $0.261$ without duplication ($+31\%$), and from
+$0.142$ to $0.310$ with dedup under $c=3$ ($+118\%$). At $m=3=A$ deduplication has no effect,
+because each aspect receives a single slot and the top candidate is never a copy of a passage
+already in the pack---an illustration of the same arithmetic point: deduplication can only
+recover slots that an aspect would have spent twice.
+
+\subsection{A second first-stage retriever}
+
+\input{tables/tab_tfidf}
+
+Everything above uses BM25. Table~\ref{tab:tfidf} repeats the $m=3$ comparison with a
+sublinear TF-IDF cosine ranker whose score lists are flatter, without re-tuning any
+hyper-parameter (four collections; FiQA is omitted for memory reasons, its duplicated bank
+exceeds the 4\,GB of the experimental machine). The behaviour is unchanged: $+5\%$ from breadth
+on curated memory ($0.175\to0.184$), $+91\%$ over concatenation under $c=3$ ($0.096\to0.183$),
+and dedup-aware filling again returns the duplicated bank to the curated level ($0.183$ vs
+$0.184$).
+
+\subsection{Where the remaining error lives}\label{sec:res-error}
+
+Because the metrics are set-based, we can decompose the loss exactly. For each request we
+compute the ceiling $|G\cap\mathrm{pool}|/|G|$, the share of the request's relevant passages that
+is present anywhere in the union of the aspect top-100 lists; no selector can exceed it. The
+ceiling varies by an order of magnitude across collections---$0.89$ on ArguAna and $0.90$ on
+SciFact versus $0.24$ on NFCorpus---so absolute ER is dominated by first-stage recall on some
+collections and by assembly on others. Normalising by the ceiling removes the first factor
+(Table~\ref{tab:main} reports the normalised number): the assembly policy is then worth a
+double-digit relative improvement wherever there is anything to assemble. Two conclusions
+follow: improving the retriever still matters on low-ceiling collections, and on top of any
+retriever the interface decision is worth a double-digit relative gain.
+
+\subsection{Cost}
+
+DAP adds at most $m$ similarity checks per request against the passages already in the pack and
+one scan over $A$ pointers: $O(m^2 d + mA)$, i.e.\ microseconds for $m\le10$, on top of the $A$
+retrievals the request requires anyway. It needs no training, no GPU and no generator call, and
+its packs are \emph{shorter} than the concatenation baseline at the same $m$ (Table~\ref{tab:red}).
+The full experimental grid in this paper---five collections, two aspect cardinalities, two
+redundancy levels, five budgets, six methods, two retrievers---takes $13.6$ minutes for the $34$
+assembly runs on two CPU cores, and about ten more for the knee diagnostics and the threshold
+sensitivity sweep.

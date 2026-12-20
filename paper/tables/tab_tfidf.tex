@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+ & & SciFact & NFCorpus & ArguAna & SCIDOCS & Avg. \\
+\midrule
+$c=0$ & concat top-$m$ & 0.484 & 0.051 & 0.117 & 0.050 & 0.175 \\
+$c=0$ & DAP uniform & 0.510 & 0.045 & 0.133 & 0.045 & 0.184 \\
+$c=0$ & DAP dedup & 0.510 & 0.045 & 0.133 & 0.045 & 0.184 \\
+$c=3$ & concat top-$m$ & 0.326 & 0.028 & 0.003 & 0.028 & 0.096 \\
+$c=3$ & DAP uniform & 0.471 & 0.033 & 0.005 & 0.035 & 0.136 \\
+$c=3$ & DAP dedup & 0.510 & 0.044 & 0.135 & 0.043 & 0.183 \\
+\bottomrule
+\end{tabular}
+\caption{Second first-stage retriever (sublinear TF-IDF cosine, flat score lists), ER at
+$m=3$. The assembly procedure is unchanged and no hyper-parameter is
+re-tuned.}
+\label{tab:tfidf}
+\end{table}

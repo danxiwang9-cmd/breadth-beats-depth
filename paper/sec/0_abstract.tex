@@ -1,0 +1,20 @@
+\begin{abstract}
+Memory-augmented agents answer a request by pasting a fixed number $m$ of retrieved passages
+into the prompt, and the default recipe is to search \emph{deep}: embed the whole request as one
+query, rank the memory bank, and take the top-$m$. We ask where that budget is best spent.
+Across five BEIR collections, evidence recall of a five-slot pack is flat in retrieval depth from
+rank $5$ to $100$---and drops on ArguAna ($0.432\to0.336$) because deeper candidates are
+paraphrases of arguments already retrieved---so depth adaptation has no headroom. Spreading the
+same budget over the aspects of a request does pay, but conditionally: $+12\%$ relative evidence
+recall and $+5$ points of aspect coverage at $m{=}3$ on average, $+15\%$ on SciFact and $+52\%$ on FiQA,
+and no measurable gain on collections whose first-stage pool already contains less than a third
+of the target evidence. The larger and more reliable effect is redundancy. Three near-duplicate
+copies per memory entry cut both concatenated and naive breadth recall by a third and more, while
+a dedup-aware assembler---\textbf{DAP}, which allocates slots across aspects, skips near-duplicates
+of already-packed passages, and reclaims slack---restores the curated-memory level on every
+collection, to within $0.002$ raw recall, and beats naive breadth by $24\%$ relative at $m{=}3$. Two
+negative results sharpen the design guidance: allocation policy is second order (uniform splitting
+is within $0.002$ of an oracle that knows the true evidence counts), and per-query depth
+prediction from label-free features explains no variance ($R^2\le-0.01$). The bottleneck is
+breadth and redundancy, not difficulty estimation.
+\end{abstract}

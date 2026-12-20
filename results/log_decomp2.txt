@@ -1,0 +1,27 @@
+[run ] scifact A=2
+  scifact A=2 dups=0 (8.1s)
+  scifact A=2 dups=3 (11.5s)
+[run ] scifact A=3
+  scifact A=3 dups=0 (6.3s)
+  scifact A=3 dups=3 (9.4s)
+[run ] nfcorpus A=2
+  nfcorpus A=2 dups=0 (7.6s)
+  nfcorpus A=2 dups=3 (10.7s)
+[run ] nfcorpus A=3
+  nfcorpus A=3 dups=0 (5.6s)
+  nfcorpus A=3 dups=3 (7.9s)
+[run ] arguana A=2
+  arguana A=2 dups=0 (17.1s)
+  arguana A=2 dups=3 (23.9s)
+[run ] arguana A=3
+  arguana A=3 dups=0 (18.4s)
+  arguana A=3 dups=3 (26.0s)
+[run ] scidocs A=2
+  scidocs A=2 dups=0 (26.8s)
+  scidocs A=2 dups=3 (43.4s)
+[run ] scidocs A=3
+  scidocs A=3 dups=0 (31.1s)
+  scidocs A=3 dups=3 (49.3s)
+[run ] fiqa A=2
+  fiqa A=2 dups=0 (32.9s)
+Killed

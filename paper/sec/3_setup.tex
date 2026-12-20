@@ -1,0 +1,47 @@
+\section{Problem Setup}\label{sec:setup}
+
+\paragraph{Requests and aspects.} A request $\mathcal{R}$ is a tuple of $A$ aspect queries
+$q_1,\dots,q_A$ produced by the agent's planner. Each aspect $a$ has a set of relevant
+memory entries $G_a\subseteq\mathcal{D}$; the request's evidence set is
+$G=\bigcup_a G_a$. When the planner emits a single query we have $A=1$ and recover classical
+retrieval. In all experiments the aspect queries are real queries of the collection, which
+lets us use the original judgements without annotation.
+
+\paragraph{The assembly problem.} Given $A$ aspect rankings $R_a=(d_{a,1},\dots,d_{a,K})$ and a
+slot budget $m$, produce an ordered pack $S=(s_1,\dots,s_m)$, $s_i\in\mathcal{D}$, possibly
+with repeats removed. Three decisions define a policy: (i) how many slots $m_a$ each aspect
+receives, with $\sum_a m_a=m$; (ii) how an aspect list is traversed (in rank order, or
+skipping entries that duplicate what is already in $S$); (iii) what to do when an aspect
+exhausts its useful candidates before filling $m_a$.
+
+\paragraph{Baseline: concatenation.} The default in practice is to concatenate the aspect
+queries into one string, rank the bank once, and take the top $m$:
+$S=\{d_{(1)},\dots,d_{(m)}\}$. It uses one ranking for a request that has $A$ of them, and
+it spends the budget wherever the concatenation happens to peak.
+
+\paragraph{Metrics.} For a pack $S$ with originals $\mathrm{orig}(S)$ (a near-duplicate maps
+to the entry it copies):
+\begin{align}
+\mathrm{ER}(S) &= \frac{|\mathrm{orig}(S)\cap G|}{|G|},\\
+\mathrm{ACov}(S) &= \frac{1}{A}\sum_{a=1}^{A}\mathbb{1}\big[\mathrm{orig}(S)\cap G_a\neq\emptyset\big],\\
+\mathrm{Red}(S) &= \frac{1}{\binom{|S|}{2}}\sum_{i<j}\cos(s_i,s_j),\quad
+\mathrm{Tok}(S) = \sum_{s\in S}\mathrm{len}(s).
+\end{align}
+$\mathrm{ER}$ (evidence recall) is the fraction of the request's relevant entries that made
+it into the pack; $\mathrm{ACov}$ (aspect coverage) counts how many aspects are answered by
+at least one passage and is the metric a downstream generator cares about when it must
+address every part of a request. Both are set-based, so they do not reward rank position
+inside the pack---an agent concatenates the pack, and the order of a five-passage context
+matters far less than its composition. $\mathrm{Red}$ measures wasted budget, and
+$\mathrm{Tok}$ reports cost.
+
+\paragraph{The knee.} For a single-aspect query we also compute the knee of the
+recall--depth curve,
+\begin{equation}
+k^\star(q;\rho)=\min\{k\in\mathcal{K}:\ \mathrm{Rec@}k(q)\ge(1-\rho)\,\mathrm{Rec@}K(q)\},
+\label{eq:knee}
+\end{equation}
+with $\mathcal{K}=\{5,10,20,30,50,70,100\}$ and $\rho=0.05$, i.e.\ the shallowest depth that
+keeps $95\%$ of the recall available at depth $K$. Section~\ref{sec:depth} asks how well
+$k^\star$ can be predicted without labels, because a depth-adaptive agent would need that
+prediction.

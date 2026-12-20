@@ -1,0 +1,14 @@
+[skip] scifact A=2
+[run ] scifact A=3
+  scifact A=3 dups=0 (6.6s)
+  scifact A=3 dups=3 (9.6s)
+[skip] nfcorpus A=2
+[run ] nfcorpus A=3
+  nfcorpus A=3 dups=0 (4.9s)
+  nfcorpus A=3 dups=3 (7.3s)
+[run ] scidocs A=2
+  scidocs A=2 dups=0 (30.0s)
+  scidocs A=2 dups=3 (56.1s)
+[run ] scidocs A=3
+  scidocs A=3 dups=0 (34.7s)
+  scidocs A=3 dups=3 (68.9s)

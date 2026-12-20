@@ -1,0 +1,6 @@
+[run ] fiqa A=2
+  fiqa A=2 dups=0 (35.2s)
+  fiqa A=2 dups=3 (80.0s)
+[run ] fiqa A=3
+  fiqa A=3 dups=0 (31.8s)
+  fiqa A=3 dups=3 (72.7s)

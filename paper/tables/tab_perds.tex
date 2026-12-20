@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & SciFact & NFCorpus & ArguAna & SCIDOCS & FiQA & Avg. \\
+ & ER@3 & ER@3 & ER@3 & ER@3 & ER@3 & \\
+\midrule
+\multicolumn{7}{l}{$c=0$} \\
+ceiling & 0.90 & 0.24 & 0.89 & 0.38 & 0.50 & 0.58 \\
+concat top-$m$ & 0.477 & 0.050 & 0.080 & 0.048 & 0.080 & 0.147 \\
+concat+pack & 0.472 & 0.048 & 0.060 & 0.046 & 0.075 & 0.140 \\
+DAP uniform & 0.551 & 0.049 & 0.087 & 0.046 & 0.117 & 0.170 \\
+DAP dedup & 0.551 & 0.048 & 0.083 & 0.046 & 0.117 & 0.169 \\
+\midrule
+\multicolumn{7}{l}{$c=3$} \\
+ceiling & 0.82 & 0.18 & 1.00 & 0.28 & 0.42 & 0.54 \\
+concat top-$m$ & 0.305 & 0.025 & 0.003 & 0.023 & 0.054 & 0.082 \\
+concat+pack & 0.370 & 0.042 & 0.003 & 0.037 & 0.064 & 0.103 \\
+DAP uniform & 0.516 & 0.034 & 0.005 & 0.034 & 0.100 & 0.138 \\
+DAP dedup & 0.551 & 0.048 & 0.083 & 0.045 & 0.119 & 0.169 \\
+\bottomrule
+\end{tabular}
+\caption{Per-collection raw evidence recall at $m=3$, with the ceiling
+$|G\cap\mathrm{pool}|/|G|$ (the share of relevant passages that any selector could reach inside
+the union of the aspect top-100 lists). Absolute ER is bounded by the ceiling, which varies by
+more than an order of magnitude across collections; the ordering of methods does not.}
+\label{tab:perds}
+\end{table}

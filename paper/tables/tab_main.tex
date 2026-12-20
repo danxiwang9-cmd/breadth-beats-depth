@@ -1,0 +1,25 @@
+\begin{table*}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{No duplication ($c=0$)} & \multicolumn{3}{c}{Heavy duplication ($c=3$)} & \multicolumn{2}{c}{$\Delta$ at $m{=}3$} \\
+\cmidrule(lr){1-3} \cmidrule(lr){4-6} \cmidrule(lr){7-8}
+Method & $m{=}2$ & $m{=}3$ & $m{=}5$ & $m{=}2$ & $m{=}3$ & $m{=}5$ & $c{=}0$ & $c{=}3$ \\
+\midrule
+Concat.\ top-$m$ & 0.173 & 0.223 & 0.290 & 0.135 & 0.144 & 0.204 & +0\% & +0\% \\
+Concat.\ + pack & 0.172 & 0.213 & 0.287 & 0.177 & 0.194 & 0.228 & -4\% & +34\% \\
+DAP (uniform) & 0.197 & 0.250 & 0.336 & 0.225 & 0.231 & 0.241 & +12\% & +60\% \\
+DAP (dedup) & 0.197 & 0.250 & 0.334 & 0.225 & 0.287 & 0.382 & +12\% & +99\% \\
+DAP (knee) & 0.197 & 0.251 & 0.332 & 0.225 & 0.230 & 0.246 & +13\% & +59\% \\
+DAP (oracle alloc.) & 0.197 & 0.254 & 0.335 & 0.225 & 0.231 & 0.245 & +14\% & +60\% \\
+\bottomrule
+\end{tabular}
+\caption{Evidence recall (ER) for two-aspect requests at three budgets, macro-averaged
+over the collections, and relative gain over concatenated top-$m$ at $m=3$. $c$ is the
+number of near-duplicate copies injected per memory entry. Absolute ER is bounded by how
+much of each aspect's evidence the 100-deep list reaches, which differs across collections;
+per-collection values are in Table~\ref{tab:perds}.}
+\label{tab:main}
+\end{table*}

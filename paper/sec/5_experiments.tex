@@ -1,0 +1,51 @@
+\section{Experimental Setup}\label{sec:exp}
+
+\paragraph{Collections.} We use five BEIR collections~\cite{thakur2021beir} spanning
+scientific claim verification, biomedical retrieval, argument retrieval, citation prediction
+and financial question answering (Table~\ref{tab:datasets}). They differ by two orders of
+magnitude in bank size ($3.6$k--$57$k entries) and in the number of judged passages per
+query, so they exercise both sparse and dense evidence.
+
+\input{tables/tab_datasets}
+
+\paragraph{Multi-aspect requests.} Each collection is turned into multi-aspect requests by
+sampling tuples of $A$ distinct queries whose relevant sets are pairwise disjoint, so that
+the request genuinely needs $A$ separate facts; we keep 300 requests per collection
+($A=2$ for the main experiments, $A=3$ in the appendix) with a fixed seed. The request text
+used by the concatenation baseline is the whitespace concatenation of the aspect queries.
+This construction has a useful property: every number is measured on the original passages
+and the original judgements, so nothing depends on a synthetic annotator.
+
+\paragraph{Redundancy injection.} To emulate a memory bank that has accumulated paraphrases,
+each experiment is repeated after appending $c\in\{0,3\}$ near-duplicate copies of every
+entry, produced by dropping $12\%$ of the tokens at random (fixed seed). Copies are
+retrievable and count as evidence for the entry they copy: an evidence set is always
+evaluated on the original identifiers, so a pack that returns three copies of one passage
+covers one fact, not three. This is exactly the budget pathology that agent memories
+develop, and it is invisible to benchmarks that assume a curated corpus.
+
+\paragraph{Retrievers.} The main results use Okapi BM25 ($k_1=0.9$, $b=0.4$, no stemming) on
+an inverted index built with sparse matrices; we keep the depth at $K=100$ per aspect. A
+second, independent retriever---sublinear TF-IDF cosine---is used to check that the
+conclusions do not depend on BM25's score shape (Table~\ref{tab:tfidf}, appendix).
+
+\paragraph{Methods compared.} \emph{Concatenated top-$m$} (the default in agent frameworks),
+\emph{concatenated + packing} (the same ranking, re-selected by a single-list aspect-coverage
+submodular packer with $\beta=0.35$, $\tau=0.55$, i.e.\ the strongest single-list selector we
+implemented), \emph{DAP uniform}, \emph{DAP dedup}, \emph{DAP knee} and \emph{DAP oracle}. All
+methods see the same aspect rankings; only the assembly differs, so differences are
+attributable to the interface.
+
+\paragraph{Budgets and metrics.} We sweep $m\in\{2,3,4,5,6\}$ and report $\mathrm{ER}$,
+$\mathrm{ACov}$, $\mathrm{Red}$ and $\mathrm{Tok}$ as defined in Section~\ref{sec:setup}.
+Unless stated otherwise, numbers are averaged over requests and then over collections; we
+also report per-collection values in the appendix. Statistical significance is assessed per collection with a
+two-sided Wilcoxon signed-rank test over requests ($p<0.01$).
+
+\paragraph{Implementation and cost.}\label{sec:repro} The pipeline is pure Python with NumPy
+and SciPy sparse matrices; no GPU, no model download, no API call. All random choices
+(request sampling, duplicate dropout) use fixed seeds. A full run---five collections, two
+aspect cardinalities, two redundancy levels, six budgets, six methods---executes in about
+$24$ minutes on two CPU cores ($13.6$ minutes for the assembly runs, the rest diagnostics), and the released repository
+contains the exact commands, the resulting JSON files and the scripts that regenerate every
+table and figure.

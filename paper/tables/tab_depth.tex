@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & SciFact & NFCorpus & ArguAna & SCIDOCS & FiQA & Avg. \\
+Retrieval depth & ER@5 & ER@5 & ER@5 & ER@5 & ER@5 & ER@5 \\
+\midrule
+$k=5$ & 0.713 & 0.118 & 0.432 & 0.110 & 0.233 & 0.321 \\
+$k=10$ & 0.713 & 0.118 & 0.425 & 0.110 & 0.233 & 0.320 \\
+$k=20$ & 0.719 & 0.118 & 0.410 & 0.107 & 0.233 & 0.317 \\
+$k=50$ & 0.709 & 0.119 & 0.367 & 0.106 & 0.226 & 0.306 \\
+$k=100$ & 0.709 & 0.118 & 0.336 & 0.104 & 0.224 & 0.298 \\
+\midrule
+AER-Depth & 0.713 & 0.120 & 0.427 & 0.108 & 0.232 & 0.320 \\
+\quad mean depth & 7.3 & 28.5 & 10.3 & 21.8 & 13.3 & 16.2 \\
+\bottomrule
+\end{tabular}
+\caption{Depth saturation on single-aspect queries: evidence recall of a five-slot pack
+drawn from a ranking truncated at depth $k$. Beyond $k\approx10$ returns are flat, and on
+three collections they are negative because deeper candidates displace relevant ones.
+The last rows are the adaptive-depth policy of Section~\ref{sec:depth}.}
+\label{tab:depth}
+\end{table}

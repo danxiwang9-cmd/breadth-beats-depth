@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Collection & $\rho$ & $R^2$ & MAE & $\hat{k}$ & $k^\star$ \\
+\midrule
+SciFact & 0.28 & -0.01 & 5.8 & 7.3 & 9.9 \\
+NFCorpus & 0.42 & -0.05 & 31.0 & 28.5 & 41.4 \\
+ArguAna & 0.19 & -0.03 & 10.5 & 10.3 & 15.3 \\
+SCIDOCS & 0.15 & -0.17 & 27.3 & 21.8 & 35.3 \\
+FiQA & 0.07 & -0.15 & 20.0 & 13.3 & 24.1 \\
+\bottomrule
+\end{tabular}
+\caption{Predicting the knee of the recall--depth curve from label-free query features
+with 5-fold cross-fitting. The predictor gets the average depth roughly right but explains
+almost no per-query variance ($R^2\approx0$), which is why the system does not rely on
+per-query depth.}
+\label{tab:knee}
+\end{table}

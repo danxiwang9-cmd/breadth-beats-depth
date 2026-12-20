@@ -1,0 +1,49 @@
+\section{Related Work}\label{sec:related}
+
+\paragraph{Retrieval-augmented generation and agent memory.}
+RAG couples a generator with a non-parametric index~\cite{lewis2020rag}; dual encoders made
+the retriever trainable~\cite{karpukhin2020dpr}, late interaction~\cite{khattab2020colbert}
+and learned sparse representations~\cite{formal2021splade} improved first-stage quality, and
+BEIR established zero-shot retrieval as the standard yardstick~\cite{thakur2021beir}. In
+agents the index is a long-term memory written by the agent
+itself~\cite{packer2023memgpt,park2023generative,zhong2024memorybank,maharana2024locomo}.
+Our work does not change the scorer; it changes what is asked of the retrieved list and how
+the passage budget is distributed.
+
+\paragraph{Query decomposition and multi-hop retrieval.}
+Splitting a question into sub-questions is standard for multi-step
+reasoning~\cite{press2023selfask,zhou2023leasttomost}, and IRCoT interleaves retrieval with
+chain-of-thought steps~\cite{trivedi2023ircot}; FLARE retrieves on low generator
+confidence~\cite{jiang2023flare}, Self-RAG learns when to retrieve~\cite{asai2024selfrag},
+and Adaptive-RAG routes by question complexity~\cite{jeong2024adaptiverag}. These methods
+decide \emph{when} and \emph{how often} to retrieve, and mostly evaluate end-to-end with a
+generator. We take decomposition as given and study the complementary question that opens
+up: with $A$ aspect lists and $m$ slots, how should the budget be split and the lists
+traversed? We evaluate retrieval directly, so gains are not confounded with generator
+behaviour.
+
+\paragraph{Budgeted and diversified selection.}
+MMR penalises similarity to what has already been selected~\cite{carbonell1998mmr},
+determinantal point processes model diversity
+probabilistically~\cite{kulesza2012dpp}, and submodular objectives with greedy maximisation
+are the standard tool for coverage-style selection~\cite{lin2011submodular,nemhauser1978analysis}.
+These are single-list methods: they reorder one ranking, and they treat "avoid redundancy"
+as a scalar penalty rather than as a constraint that interacts with a hard budget. Our
+setting has several lists and a hard slot budget, which makes allocation and slack
+reclamation explicit parts of the problem.
+
+\paragraph{Query performance prediction.}
+Clarity compares a pseudo-relevant language model with the collection
+model~\cite{cronentownsend2002predicting}; score-distribution statistics such as WIG predict
+effectiveness from the shape of the score list~\cite{zhou2007query}. We use these signals to
+predict the \emph{knee} of the recall--depth curve and report, as a negative result, that
+their per-query accuracy is poor even when their mean depth estimate is close
+(Table~\ref{tab:knee}). This is consistent with the known difficulty of QPP as a per-query
+predictor and is the reason our method does not depend on it.
+
+\paragraph{Context budget and distractor sensitivity.}
+Long-context models are sensitive to position and to irrelevant
+passages~\cite{liu2024lost,shi2023distracted}, and post-hoc compressors shrink retrieved
+context after selection~\cite{xu2024recomp,jiang2023llmlingua}. We attack the budget one
+step earlier---which passages deserve a slot---which makes compression complementary
+rather than alternative.

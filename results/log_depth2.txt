@@ -1,0 +1,4 @@
+scidocs {'adaptive_er': 0.108, 'adaptive_depth': 21.752, 'oracle_depth': 35.275, 'spearman': 0.152, 'mae': 27.315, 'r2': -0.17, 'fixed_matched_er': 0.107}
+   fixed: {5: 0.11, 7: 0.11, 10: 0.11, 15: 0.109, 20: 0.107, 30: 0.107, 50: 0.106, 100: 0.104}
+fiqa {'adaptive_er': 0.232, 'adaptive_depth': 13.316, 'oracle_depth': 24.097, 'spearman': 0.069, 'mae': 20.034, 'r2': -0.15, 'fixed_matched_er': 0.234}
+   fixed: {5: 0.233, 7: 0.233, 10: 0.233, 15: 0.234, 20: 0.233, 30: 0.229, 50: 0.226, 100: 0.224}

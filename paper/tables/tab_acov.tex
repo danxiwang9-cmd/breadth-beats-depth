@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method ($m=3$) & AspectCov ($c=0$) & AspectCov ($c=3$) \\
+\midrule
+Concat.\ top-$m$ & 0.272 & 0.168 \\
+Concat.\ + pack & 0.265 & 0.215 \\
+DAP (uniform) & 0.323 & 0.277 \\
+DAP (dedup) & 0.322 & 0.323 \\
+DAP (knee) & 0.328 & 0.277 \\
+DAP (oracle alloc.) & 0.324 & 0.278 \\
+\bottomrule
+\end{tabular}
+\caption{Aspect coverage: fraction of the request's aspects that receive at least one
+relevant passage, macro-averaged over collections.}
+\label{tab:acov}
+\end{table}

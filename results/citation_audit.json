@@ -1,0 +1,210 @@
+{
+ "lewis2020rag": {
+  "requested": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "matched": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+  "year": 2020,
+  "venue": "neural information processing systems",
+  "doi": "https://doi.org/10.48550/arxiv.2005.11401",
+  "score": 1.0
+ },
+ "karpukhin2020dpr": {
+  "requested": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "matched": "Dense Passage Retrieval for Open-Domain Question Answering",
+  "year": 2020,
+  "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "doi": "https://doi.org/10.18653/v1/2020.emnlp-main.550",
+  "score": 1.0
+ },
+ "thakur2021beir": {
+  "requested": "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+  "matched": "BEIR: A Heterogenous Benchmark for Zero-shot Evaluation of Information Retrieval Models",
+  "year": 2021,
+  "venue": "arXiv",
+  "doi": "https://doi.org/10.48550/arxiv.2104.08663",
+  "score": 0.994
+ },
+ "carbonell1998mmr": {
+  "requested": "The Use of MMR, Diversity-Based Reranking for Reordering Documents and Producing Summaries",
+  "matched": "The use of MMR, diversity-based reranking for reordering documents and producing summaries",
+  "year": 1998,
+  "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+  "doi": "https://doi.org/10.1145/290941.291025",
+  "score": 1.0
+ },
+ "kulesza2012dpp": {
+  "requested": "Determinantal Point Processes for Machine Learning",
+  "matched": "Determinantal Point Processes for Machine Learning",
+  "year": 2012,
+  "venue": "now publishers, Inc. eBooks",
+  "doi": "https://doi.org/10.1561/9781601986290",
+  "score": 1.0
+ },
+ "lin2011submodular": {
+  "requested": "A Class of Submodular Functions for Document Summarization",
+  "matched": "A Class of Submodular Functions for Document Summarization",
+  "year": 2011,
+  "venue": "",
+  "doi": null,
+  "score": 1.0
+ },
+ "nemhauser1978analysis": {
+  "requested": "An analysis of approximations for maximizing submodular set functions",
+  "matched": "An analysis of approximations for maximizing submodular set functions\u2014I",
+  "year": 1978,
+  "venue": "Mathematical Programming",
+  "doi": "https://doi.org/10.1007/bf01588971",
+  "score": 0.986
+ },
+ "cronentownsend2002predicting": {
+  "requested": "Predicting query performance",
+  "matched": "Predicting query performance",
+  "year": 2002,
+  "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+  "doi": "https://doi.org/10.1145/564376.564429",
+  "score": 1.0
+ },
+ "zhou2007query": {
+  "requested": "Query performance prediction in web search environments",
+  "matched": "Query performance prediction in web search environments",
+  "year": 2007,
+  "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+  "doi": "https://doi.org/10.1145/1277741.1277835",
+  "score": 1.0
+ },
+ "jeong2024adaptiverag": {
+  "requested": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+  "matched": "Adaptive-RAG: Learning to Adapt Retrieval-Augmented Large Language Models through Question Complexity",
+  "year": 2024,
+  "venue": "Conference of the North American Chapter of the Association for Computational Linguistics: Human Language Technologies (NAACL-HLT)",
+  "doi": "https://doi.org/10.18653/v1/2024.naacl-long.389",
+  "score": 1.0
+ },
+ "asai2024selfrag": {
+  "requested": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+  "matched": "Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "doi": "https://doi.org/10.48550/arxiv.2310.11511",
+  "score": 1.0
+ },
+ "jiang2023flare": {
+  "requested": "Active Retrieval Augmented Generation",
+  "matched": "Active Retrieval Augmented Generation",
+  "year": 2023,
+  "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.495",
+  "score": 1.0
+ },
+ "trivedi2023ircot": {
+  "requested": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+  "matched": "Interleaving Retrieval with Chain-of-Thought Reasoning for Knowledge-Intensive Multi-Step Questions",
+  "year": 2023,
+  "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+  "doi": "https://doi.org/10.18653/v1/2023.acl-long.557",
+  "score": 1.0
+ },
+ "packer2023memgpt": {
+  "requested": "MemGPT: Towards LLMs as Operating Systems",
+  "matched": "MemGPT: Towards LLMs as Operating Systems",
+  "year": 2023,
+  "venue": "arXiv",
+  "doi": "https://doi.org/10.48550/arxiv.2310.08560",
+  "score": 1.0
+ },
+ "park2023generative": {
+  "requested": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "matched": "Generative Agents: Interactive Simulacra of Human Behavior",
+  "year": 2023,
+  "venue": "ACM Symposium on User Interface Software and Technology (UIST)",
+  "doi": "https://doi.org/10.1145/3586183.3606763",
+  "score": 1.0
+ },
+ "zhong2024memorybank": {
+  "requested": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+  "matched": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+  "year": 2024,
+  "venue": "Proceedings of the AAAI Conference on Artificial Intelligence",
+  "doi": "https://doi.org/10.1609/aaai.v38i17.29946",
+  "score": 1.0
+ },
+ "maharana2024locomo": {
+  "requested": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+  "matched": "Evaluating Very Long-Term Conversational Memory of LLM Agents",
+  "year": 2024,
+  "venue": "Proceedings of the conference - Association for Computational Linguistics. Meeting",
+  "doi": "https://doi.org/10.18653/v1/2024.acl-long.747",
+  "score": 1.0
+ },
+ "xu2024recomp": {
+  "requested": "RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation",
+  "matched": "RECOMP: Improving Retrieval-Augmented LMs with Compression and Selective Augmentation",
+  "year": 2024,
+  "venue": "International Conference on Learning Representations",
+  "doi": "https://doi.org/10.48550/arxiv.2310.04408",
+  "score": 1.0
+ },
+ "liu2024lost": {
+  "requested": "Lost in the Middle: How Language Models Use Long Contexts",
+  "matched": "Lost in the Middle: How Language Models Use Long Contexts",
+  "year": 2024,
+  "venue": "Transactions of the Association for Computational Linguistics",
+  "doi": "https://doi.org/10.1162/tacl_a_00638",
+  "score": 1.0
+ },
+ "shi2023distracted": {
+  "requested": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+  "matched": "Large Language Models Can Be Easily Distracted by Irrelevant Context",
+  "year": 2023,
+  "venue": "International Conference on Machine Learning",
+  "doi": "https://doi.org/10.48550/arxiv.2302.00093",
+  "score": 1.0
+ },
+ "khattab2020colbert": {
+  "requested": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+  "matched": "ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT",
+  "year": 2020,
+  "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+  "doi": "https://doi.org/10.1145/3397271.3401075",
+  "score": 1.0
+ },
+ "formal2021splade": {
+  "requested": "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
+  "matched": "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking",
+  "year": 2021,
+  "venue": "International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR)",
+  "doi": "https://doi.org/10.1145/3404835.3463098",
+  "score": 1.0
+ },
+ "jiang2023llmlingua": {
+  "requested": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+  "matched": "LLMLingua: Compressing Prompts for Accelerated Inference of Large Language Models",
+  "year": 2023,
+  "venue": "Conference on Empirical Methods in Natural Language Processing (EMNLP)",
+  "doi": "https://doi.org/10.18653/v1/2023.emnlp-main.825",
+  "score": 1.0
+ },
+ "press2023selfask": {
+  "requested": "Measuring and Narrowing the Compositionality Gap in Language Models",
+  "matched": "Measuring and Narrowing the Compositionality Gap in Language Models",
+  "year": 2023,
+  "venue": "Findings of the Association for Computational Linguistics: EMNLP (Findings of EMNLP)",
+  "doi": "https://doi.org/10.18653/v1/2023.findings-emnlp.378",
+  "score": 1.0
+ },
+ "zhou2023leasttomost": {
+  "requested": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+  "matched": "Least-to-Most Prompting Enables Complex Reasoning in Large Language Models",
+  "year": 2023,
+  "venue": "International Conference on Learning Representations",
+  "doi": "https://doi.org/10.48550/arxiv.2205.10625",
+  "score": 1.0
+ },
+ "robertson2009bm25": {
+  "requested": "The Probabilistic Relevance Framework: BM25 and Beyond",
+  "matched": "The Probabilistic Relevance Framework: BM25 and Beyond",
+  "year": 2009,
+  "venue": "Foundations and Trends\u00ae in Information Retrieval",
+  "doi": "https://doi.org/10.1561/1500000019",
+  "score": 1.0
+ }
+}

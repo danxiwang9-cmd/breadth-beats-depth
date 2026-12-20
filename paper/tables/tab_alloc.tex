@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Allocation of $m=3$ slots & $c=0$ & $c=3$ \\
+\midrule
+Uniform & 0.170 & 0.138 \\
+Knee-proportional & 0.170 & 0.137 \\
+Oracle (gold counts) & 0.172 & 0.137 \\
+\bottomrule
+\end{tabular}
+\caption{Allocation policy is second order: uniform splitting is within noise of an oracle
+that splits the budget by the true number of relevant passages, and of a policy driven by the
+predicted per-aspect knee. Macro-averaged evidence recall.}
+\label{tab:alloc}
+\end{table}

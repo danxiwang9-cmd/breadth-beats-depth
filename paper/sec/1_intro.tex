@@ -1,0 +1,26 @@
+\section{Introduction}\label{sec:intro}
+
+A memory-augmented agent answers a request by retrieving from a store of past episodes, tool outputs and facts, and pasting the result into its prompt~\cite{lewis2020rag,packer2023memgpt,park2023generative}. The interface is nearly universal: build one query, rank the memory bank with a bi-encoder or a lexical scorer, and take the top-$m$ passages~\cite{karpukhin2020dpr,thakur2021beir}. Every knob in that recipe---$m$, the encoder, the reranker---controls the same thing: \emph{how deep} to search.
+
+Real requests, however, are rarely one thing. ``What did we settle on pricing, and when is the deadline?'' asks for two disjoint facts; a single ranked list has to satisfy both with the same budget. When the two aspects do not share vocabulary, the ranking is dominated by whichever aspect matches better lexically, and the pack fills with passages about that aspect. We show this failure is not a tuning problem but a structural one, and that the remedy is not to search deeper but to search \emph{wider}.
+
+\paragraph{Depth saturates; breadth pays where there is anything to assemble.} On five BEIR collections we truncate a ranking at depth $k$ and build a five-slot pack from it. Evidence recall is essentially flat from $k=5$ to $k=100$ (Table~\ref{tab:depth})---and on ArguAna it falls by a fifth, because the extra candidates are paraphrases of arguments already retrieved. Retrieval depth therefore has little headroom to offer. Spending the same five slots across the aspects of a request, by contrast, raises normalised evidence recall by $12\%$ relative on average at $m=3$, and by $15\%$ and $52\%$ on the two collections where assembly rather than first-stage recall is the binding constraint (Section~\ref{sec:results}). Where the pool already misses two thirds of the target, no interface can help, and we report that too.
+
+\paragraph{From breadth to an assembly problem.} Once the budget is spread, the natural question---and the one agents do not currently answer---is how to split it. The number of aspects $A$, the number of slots $m$, and the difficulty of each aspect interact: an easy aspect may need one slot, a hard one may need several, and if memory entries duplicate each other, two slots may buy the same passage twice. We formalise this as \emph{budgeted evidence assembly} and study three decisions in isolation: allocation of slots across aspects, traversing an aspect list while skipping near-duplicates, and reclaiming slots that no aspect can use.
+
+\paragraph{Findings.} Three results shape the design guidance, two of them negative.
+\begin{itemize}
+\item \textbf{Breadth helps, conditionally.} Decomposition plus even splitting beats concatenated top-$m$ by $+12\%$ relative normalised evidence recall and $+5$ aspect-coverage points at $m=3$ on curated memory, with the gain concentrated in the collections whose reachability ceiling is high enough for assembly to matter ($+15\%$ SciFact, $+52\%$ FiQA; per-request $p<10^{-3}$), and no measurable gain where it is not.
+\item \textbf{Redundancy handling is first order whenever memory is redundant.} With three near-duplicate copies per entry, skipping near-duplicates of already-packed passages adds $24\%$ recall at $m=3$ over naive filling and $99\%$ over concatenated top-$m$, and returns the duplicated bank to the curated-memory level on all five collections.
+\item \textbf{Allocation policy is second order.} Uniform splitting is within noise of an oracle that allocates slots in proportion to the true number of relevant passages per aspect ($\le0.002$ ER), and of a policy driven by predicted per-aspect knee depths. Complementary to this, per-query knee prediction from label-free query-performance features has $R^2\le-0.01$ per query (Table~\ref{tab:knee}), even though its predicted mean depth is close to the true one.
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}
+\item A budget-aware evaluation protocol for evidence assembly on multi-aspect requests (Section~\ref{sec:setup}): evidence recall over the union of aspect evidence, aspect coverage, within-pack redundancy and token cost, all computable from public judgements.
+\item \textbf{DAP}, a three-step assembler (decompose, allocate, pack) with a dedup-aware traversal of aspect lists and slack reclamation (Section~\ref{sec:method}), with cost linear in the budget and no LLM call inside the loop.
+\item An empirical study on five BEIR collections, two aspect cardinalities, six budgets and two redundancy levels, including the depth-saturation analysis, the allocation-policy comparison, and the predictability of the knee (Section~\ref{sec:results}).
+\item A reproducible, CPU-only implementation with fixed seeds, released with all result files (Section~\ref{sec:repro}).
+\end{enumerate}
+
+\noindent\textbf{Scope.} We study the retrieval side only: aspect queries are given (any planner can produce them), no generator is in the loop, and relevance is measured against public judgements rather than end-to-end answer accuracy. This keeps every claim measurable and reproducible on a single CPU core, and it isolates the interface decisions that agent frameworks actually control.

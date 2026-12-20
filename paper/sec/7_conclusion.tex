@@ -1,0 +1,42 @@
+\section{Discussion and Conclusion}\label{sec:conclusion}
+
+\paragraph{What we learned.} The evidence budget of a memory-augmented agent is spent in the
+wrong dimension. Deepening a ranking buys almost nothing after rank ten---on ArguAna it loses a
+fifth of its recall, since the extra candidates are paraphrases of what is already in the
+pack---while spreading the same budget across the aspects of a request buys a double-digit
+relative gain wherever the first stage has retrieved the evidence at all ($+15\%$ SciFact,
+$+52\%$ FiQA, $+12\%$ on average), and nothing where it has not, a condition we can measure
+before deploying the interface. When memory is redundant the stakes change: refusing to give two
+slots to the same information is worth $99\%$ over concatenation and $24\%$ over naive breadth,
+and it restores curated-memory performance on a bank that stores every fact four times. The
+decisions that practitioners usually tune (how deep, which difficulty predictor) turn out to be
+second order; the decisions they usually leave implicit (how wide, what to do with duplicates)
+turn out to be first order.
+
+\paragraph{Implications for agent frameworks.} Three concrete changes follow. (i) The planner
+should emit aspect queries rather than one blended query, because a blended query hands the
+budget to whichever aspect matches lexically. (ii) The packer should treat redundancy as a
+constraint (`accept only if not already covered') rather than as a score penalty; penalties
+are tuned against a global trade-off, constraints are not. (iii) Investing in per-query
+difficulty estimation is not worth it at this granularity: the label-free predictors we tried
+rank queries only weakly and explain essentially none of the per-query variance in the knee,
+even though their average depth estimate is close to the true one.
+
+\paragraph{Limitations.} Our requests are constructed from real queries rather than collected
+from users, so the aspect structure is cleaner than a planner's output would be; we do not
+model errors in decomposition, and we deliberately exclude the generator. Relevance is
+measured against public judgements, which are sparse and single-fact, so absolute values of
+$\mathrm{ER}$ understate what a pack covers for a generator that can extract an answer from a
+partially relevant passage. The redundancy model (copies with token dropout) captures
+paraphrase inflation but not contradiction or staleness, which require temporal annotation we
+do not have. Finally, both retrievers are lexical; a strong dense retriever may change the
+depth-saturation picture, since its score distribution is flatter. We release the code so
+that these knobs can be turned in follow-up work.
+
+\paragraph{Conclusion.} Budgeted evidence assembly is a small, well-posed interface problem
+sitting between an agent's planner and its retriever. Decomposing the request, splitting the
+slot budget across aspects, and refusing to spend two slots on one fact is enough to beat the
+concatenate-and-take-top-$m$ recipe, massively under redundant memory and conditionally under
+clean memory, with no training and no generator in the loop. The failure mode we cannot fix is
+upstream: when the pool does not contain the evidence, no assembly policy will find it, and the
+honest response is to invest in recall rather than in re-arrangement.

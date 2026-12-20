@@ -1,0 +1,23 @@
+[skip] scifact A=2
+[run ] scifact A=3
+  scifact A=3 dups=0 (6.2s)
+  scifact A=3 dups=3 (9.4s)
+[run ] arguana A=2
+  arguana A=2 dups=0 (16.2s)
+  arguana A=2 dups=3 (23.3s)
+[run ] arguana A=3
+  arguana A=3 dups=0 (17.8s)
+  arguana A=3 dups=3 (25.1s)
+[run ] nfcorpus A=2
+  nfcorpus A=2 dups=0 (7.1s)
+  nfcorpus A=2 dups=3 (9.8s)
+[run ] nfcorpus A=3
+  nfcorpus A=3 dups=0 (4.9s)
+  nfcorpus A=3 dups=3 (7.1s)
+[run ] scidocs A=2
+  scidocs A=2 dups=0 (25.6s)
+  scidocs A=2 dups=3 (43.1s)
+[run ] scidocs A=3
+  scidocs A=3 dups=0 (29.6s)
+  scidocs A=3 dups=3 (47.0s)
+[run ] fiqa A=2

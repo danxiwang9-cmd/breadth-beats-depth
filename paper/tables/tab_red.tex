@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Memory bank & Method ($m=5$) & Redundancy & Tokens \\
+\midrule
+curated ($c=0$) & Concat.\ top-$m$ & 0.15 & 1425 \\
+curated ($c=0$) & DAP (uniform) & 0.11 & 1267 \\
+curated ($c=0$) & DAP (dedup) & 0.11 & 1267 \\
+duplicated ($c=3$) & Concat.\ top-$m$ & 0.56 & 1310 \\
+duplicated ($c=3$) & DAP (uniform) & 0.38 & 1147 \\
+duplicated ($c=3$) & DAP (dedup) & 0.11 & 1161 \\
+\bottomrule
+\end{tabular}
+\caption{Within-pack redundancy (mean pairwise TF-IDF cosine) and pack size at $m=5$,
+macro-averaged. Deduplication keeps the pack as short as the curated-memory baseline while
+removing almost all repeated content, so breadth is bought with slots, not with tokens.}
+\label{tab:red}
+\end{table}

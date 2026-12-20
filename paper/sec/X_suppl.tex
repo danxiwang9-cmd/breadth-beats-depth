@@ -1,0 +1,79 @@
+\clearpage
+\setcounter{page}{1}
+\maketitlesupplementary
+
+\section{Per-collection results}\label{sec:suppl-per}
+
+Table~\ref{tab:appendix} reports the per-collection evidence recall at $m=3$ for two- and
+three-aspect requests, with and without duplication. The ordering of methods is the same in
+every column: DAP with dedup-aware traversal is best, DAP without it is second, concatenation
+is last, and the gap grows with the amount of redundancy.
+
+\input{tables/tab_appendix}
+
+\section{Second retriever}\label{sec:suppl-tfidf}
+
+To check that the gains are not an artefact of BM25's score shape we repeat the main
+comparison with a sublinear TF-IDF cosine retriever, which produces much flatter score lists.
+The assembly procedure is unchanged and no hyper-parameter is re-tuned; the numbers are in
+Table~\ref{tab:tfidf} of the main text, which also states that FiQA is omitted because its
+duplicated bank exceeds the memory of the experimental machine.
+
+\section{Dedup threshold}\label{sec:suppl-dedup}
+
+DAP accepts a candidate when its cosine similarity to every packed passage is at most
+$\tau_d$. Thresholds between $0.70$ and $0.90$ all behave the same, because the injected copies
+sit at similarity $\approx0.90$--$0.95$ and are therefore rejected by any of them; the gain
+disappears only at $0.95$, where genuine duplicates start to be admitted, and of course when
+deduplication is switched off.
+
+\input{tables/tab_dedup}
+
+\section{Allocation and depth details}\label{sec:suppl-alloc}
+
+\paragraph{Allocation repair.} Both knee-proportional and oracle allocation produce
+real-valued shares; we round to integers, clip every aspect to at least one slot, and then
+repair the total by decrementing the largest share (or incrementing the largest
+share-per-slot ratio) until $\sum_a m_a=m$. The repair affects at most $A-1$ slots and never
+changes the qualitative conclusion of Table~\ref{tab:alloc}.
+
+\paragraph{Knee prediction.} Table~\ref{tab:knee} reports per-query agreement between the
+predicted knee and the true knee under 5-fold cross-fitting. The mean predicted depth tracks
+the observed mean reasonably well, but the per-query correlation is weak on SciFact
+($\rho=0.28$) and ArguAna ($\rho=0.19$), and $R^2$ is at or below zero everywhere: the
+features carry information about the \emph{average} depth of a collection but not about which
+query is deep and which is shallow. This is consistent with the literature on QPP as a
+per-query predictor and is why the default DAP configuration does not use knee estimates.
+
+\paragraph{Depth saturation.} Table~\ref{tab:depth} truncates a single-aspect ranking at
+depth $k$ and builds a five-slot pack from it. Recall is flat after $k\approx10$; on ArguAna
+it declines monotonically, because additional candidates are near-duplicates of arguments
+already retrieved and displace the complementary ones. This is the empirical basis for
+saying that the budget should be spent on breadth rather than depth.
+
+\section{Qualitative behaviour}\label{sec:suppl-qual}
+
+A request from SciFact pairs a claim about GLP-1R signalling with a claim about radioiodine
+treatment of goitre---two literatures that share no vocabulary. The concatenated ranking places
+the goitre evidence first and spends four of its five slots on that aspect; the GLP-1R evidence
+sits at rank $9$ and is not in the pack. DAP gives two slots to the GLP-1R aspect, where the
+evidence is at rank $3$ of that aspect's own list, and three to the goitre aspect: recall goes
+from $0.5$ to $1.0$ on this request. On a duplicated bank ($c=3$), the concatenated list spends
+three of its five slots on copies of the same passage (pairwise cosine $0.91$), while DAP skips
+them and reaches the second aspect's evidence; this is the mechanism behind the largest gap in
+Table~\ref{tab:main}.
+
+\section{Reproducibility and the ARIS pipeline}\label{sec:suppl-aris}
+
+The manuscript was produced with the ARIS (Auto-Research-In-Sleep) workflow: idea discovery
+against a literature survey, a novelty check that discarded two earlier framings (adaptive
+depth alone, and single-list diversification), experiment automation with frozen seeds,
+manuscript drafting, and an adversarial review pass whose critiques were folded back into
+Sections~\ref{sec:related} and~\ref{sec:conclusion}. Two of the reported results are negative
+findings that survived that review and were kept deliberately: allocation policy is second
+order, and per-query knee prediction does not work.
+
+All experiments run on CPU. The released repository contains the exact commands
+(\texttt{scripts/run\_all.sh}), the raw per-request JSON results, and the scripts that
+regenerate every table and figure in this paper (\texttt{src/aer/make\_tables.py}). Citation
+metadata was verified against the OpenAlex API (\texttt{scripts/build\_bib.py}, \texttt{scripts/verify\_refs.py}).

@@ -1,0 +1,30 @@
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{two aspects} & \multicolumn{2}{c}{three aspects} \\
+\cmidrule(lr){3-4} \cmidrule(lr){5-6}
+Collection & Method & $c=0$ & $c=3$ & $c=0$ & $c=3$ \\
+\midrule
+SciFact & concat & 0.477 & 0.305 & 0.368 & 0.223 \\
+SciFact & uniform & 0.551 & 0.516 & 0.508 & 0.511 \\
+SciFact & dedup & 0.551 & 0.551 & 0.508 & 0.511 \\
+NFCorpus & concat & 0.050 & 0.025 & 0.029 & 0.014 \\
+NFCorpus & uniform & 0.049 & 0.034 & 0.025 & 0.024 \\
+NFCorpus & dedup & 0.048 & 0.048 & 0.025 & 0.024 \\
+ArguAna & concat & 0.080 & 0.003 & 0.003 & 0.002 \\
+ArguAna & uniform & 0.087 & 0.005 & 0.000 & 0.000 \\
+ArguAna & dedup & 0.083 & 0.083 & 0.000 & 0.000 \\
+SCIDOCS & concat & 0.048 & 0.023 & -- & -- \\
+SCIDOCS & uniform & 0.046 & 0.034 & -- & -- \\
+SCIDOCS & dedup & 0.046 & 0.045 & -- & -- \\
+FiQA & concat & -- & -- & -- & -- \\
+FiQA & uniform & -- & -- & -- & -- \\
+FiQA & dedup & -- & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\caption{Per-collection ER at $m=3$, for two- and three-aspect requests.}
+\label{tab:appendix}
+\end{table}

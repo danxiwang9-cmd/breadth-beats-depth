@@ -1,0 +1,95 @@
+\section{Method: Decompose--Allocate--Pack}\label{sec:method}
+
+DAP takes the aspect queries of a request (from any planner), the per-aspect rankings
+produced by the agent's retriever, and a slot budget $m$, and returns a pack of exactly $m$
+passages. Nothing in the procedure depends on the retriever's internals, on gradients, or on
+a generator in the loop.
+
+\subsection{Allocation}\label{sec:alloc}
+
+The simplest policy splits the budget evenly, $m_a=\lfloor m/A\rfloor+1$ for the first
+$m\bmod A$ aspects and $\lfloor m/A\rfloor$ for the rest. It encodes the assumption that
+aspects deserve equal evidence, which is wrong in general but, as Section~\ref{sec:results}
+shows, remarkably hard to beat.
+
+Two informed policies are studied for analysis. \emph{Knee-proportional} allocation predicts
+a per-aspect depth $\hat{k}_a$ (Section~\ref{sec:depth}) and sets
+$m_a\propto \hat{k}_a$, clipped to $[1,m-A+1]$ so that every aspect keeps at least one slot,
+then repaired to sum to $m$. \emph{Oracle} allocation sets $m_a\propto|G_a|$ using the true
+relevance counts; it upper-bounds what any allocation-only policy can achieve and is reported
+for calibration, not as a usable method.
+
+\subsection{Dedup-aware traversal}\label{sec:dedup}
+
+Memory banks are written, not curated: the same fact is stored repeatedly with small edits.
+Filling an aspect list in rank order then spends several slots on the same underlying
+passage. We therefore traverse each list with a pointer and accept a candidate only if its
+similarity to every passage already in the pack is at most $\tau_d$:
+\begin{equation}
+\mathrm{accept}(d)\iff \max_{s\in S}\cos(d,s)\le\tau_d ,
+\label{eq:dedup}
+\end{equation}
+with $\cos$ the TF-IDF cosine and $\tau_d=0.85$; rejected candidates do not consume a slot.
+For exact duplicates, $\cos=1$, so a second copy is never accepted: two slots can never buy
+the same information twice. The traversal is the only place where redundancy is handled, and
+it is handled as a feasibility constraint rather than as a soft penalty, which is what
+separates DAP from MMR-style reranking~\cite{carbonell1998mmr}.
+
+\subsection{Slack reclamation}\label{sec:slack}
+
+An aspect may run out of acceptable candidates before spending its quota---its list ends, or
+everything left is a duplicate of something already packed. The unused slots are then
+offered to the other aspects: we take the best remaining candidate by score, normalised
+across aspects, repeatedly, until the pack is full or no aspect has anything left. Slack
+reclamation is what makes the pack robust to skew: an aspect with one relevant passage cannot
+hoard three slots, and a request whose aspects differ in size still gets $|S|=m$.
+
+\begin{figure}[t]
+\centering
+\fbox{\parbox{0.97\linewidth}{\small
+\textbf{Input:} aspect queries $q_1..q_A$; rankings $R_a$ with scores $\sigma_a$; budget $m$; threshold $\tau_d$\\
+\textbf{Output:} pack $S$, $|S|=m$\\[2pt]
+1.\ \ $m_a\leftarrow$ \textsc{Allocate}$(m,A)$ \hfill\emph{uniform by default}\\
+2.\ \ $S\leftarrow\emptyset$; \ ptr$_a\leftarrow 0$ for all $a$\\
+3.\ \ \textbf{for} $a=1..A$ \textbf{do} \hfill\emph{fill each aspect}\\
+4.\ \ \quad\textbf{while} $|S\cap\text{slots}(a)|<m_a$ and ptr$_a<|R_a|$ \textbf{do}\\
+5.\ \ \quad\quad$d\leftarrow R_a[\text{ptr}_a]$; ptr$_a{+}{+}$\\
+6.\ \ \quad\quad\textbf{if} $\max_{s\in S}\cos(d,s)\le\tau_d$ \textbf{then} $S\leftarrow S\cup\{d\}$\\
+7.\ \ \textbf{while} $|S|<m$ and some list has an unvisited candidate \textbf{do} \hfill\emph{slack}\\
+8.\ \ \quad$d\leftarrow\argmax_{a}\ \max\{\sigma_a[j]:\ \text{ptr}_a\le j<|R_a|,\ \mathrm{accept}(R_a[j])\}$\\
+9.\ \ \quad advance the pointer of the winning aspect past $d$; $S\leftarrow S\cup\{d\}$\\
+10.\ \textbf{return} $S$
+}}
+\caption{DAP assembly. Allocation, dedup-aware traversal and slack reclamation are the three
+decisions studied in Section~\ref{sec:results}; lines 4--6 alone already recover most of the
+gain.}
+\label{fig:algo}
+\end{figure}
+
+\subsection{Per-aspect depth prediction}\label{sec:depth}
+
+The knee of the recall--depth curve (Eq.~\ref{eq:knee}) answers ``how deep would this aspect
+need to be if it had the budget to itself''. We predict it from nine label-free features
+computed on the aspect's ranking: the standard deviation of the top-10 scores, WIG, the
+top-1/top-10 gap and ratio, the entropy of the softmax over the top-20 scores, the query
+clarity (KL divergence between the pseudo-relevant and collection language
+models~\cite{cronentownsend2002predicting}), the mean IDF of the query terms, the query
+length, and the share of score mass in the top ten. A gradient-boosted regressor maps these
+features to $\log(1+k^\star)$, and predictions are exponentiated, rounded and clipped to
+$[5,K]$. Because query-level cross-fitting is essential for honest numbers, every query is
+scored by a model trained on the other four folds.
+
+This component is used for the knee-proportional allocation and for the depth analysis. It is
+\emph{not} required by DAP: the default configuration is uniform allocation, which is within
+noise of the oracle in our experiments.
+
+\subsection{Complexity and properties}\label{sec:complexity}
+
+Per request, scoring $A$ aspect lists is the retriever's cost. DAP adds at most $m$ dedup
+tests, each a comparison against $|S|<m$ sparse vectors, and a slack scan over the $A$
+pointers: $O(m^2 d + m A)$ with $d$ the average number of non-zero terms, i.e.\ microseconds
+for $m\le10$. The procedure is deterministic given the rankings, needs no training, and
+cannot return fewer than $m$ passages unless the union of the aspect lists has fewer than $m$
+entries. Two properties are worth stating: a near-duplicate can never occupy two slots
+(Eq.~\ref{eq:dedup}), and an aspect whose evidence list is short cannot starve the others
+(Section~\ref{sec:slack}).
